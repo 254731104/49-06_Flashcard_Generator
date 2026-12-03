@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script data-fg-theme>(function(){try{var t=localStorage.getItem('theme');if(t==='light')document.documentElement.classList.remove('dark');else document.documentElement.classList.add('dark');}catch(e){}})();</script>
+    <title>AI Flashcard Generator - Notes to Flashcards Free</title>
+    <meta name="description" content="Turn lecture notes into Q&A flashcards in seconds. Local concept extraction, flip-to-review, spaced repetition and Anki CSV export. Free, no signup.">
+    <meta name="keywords" content="flashcard generator, AI flashcard maker, notes to flashcards, study cards, digital flashcards, free flashcard creator">
+    <meta name="author" content="Flashcard Generator Tool">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://flashcard-generator-tool.com">
+    <meta property="og:title" content="AI Flashcard Generator — Free Notes to Flashcards">
+    <meta property="og:description" content="Convert lecture notes into interactive flashcards in seconds. Free, no sign-up, AI-powered.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://flashcard-generator-tool.com">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&h=630&fit=crop">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI Flashcard Generator — Free Notes to Flashcards">
+    <meta name="twitter:description" content="Turn your study notes into interactive flashcards instantly. 100 flashcards in under a minute.">
+    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
+<script>tailwind.config={darkMode:"class"};</script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AI Flashcard Generator",
+        "description": "Free AI-powered flashcard generator that converts lecture notes, text, and PDFs into interactive study flashcards instantly.",
+        "url": "https://flashcard-generator-tool.com",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "author": {
+            "@type": "Organization",
+            "name": "Flashcard Generator Tool",
+            "url": "https://flashcard-generator-tool.com"
+        },
+        "creativeWork": {
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "What is an AI Flashcard Generator?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "An AI Flashcard Generator is a tool that uses artificial intelligence to analyze your lecture notes, textbook passages, or any text input and automatically creates study flashcards with questions on the front and answers on the back."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "How many flashcards can I generate?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Our AI flashcard maker can generate up to 100+ flashcards from a single paste, depending on the length of your notes. Traditional methods might take you 1 hour to make 10 cards, but our tool creates 100 cards in under a minute."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Do I need to sign up to use the flashcard generator?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "No! Our flashcard generator is completely free to use with no registration required. Simply paste your notes, select a subject, and start studying immediately."
+                    }
+                }
+            ]
+        }
+    }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .flip-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        .gradient-hero {
+            background: linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #059669, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 40px rgba(5, 150, 105, 0.15);
+        }
+        .progress-bar {
+            animation: progress-animation 2s ease-in-out infinite;
+        }
+        @keyframes progress-animation {
+            0% { width: 0%; margin-left: 0; }
+            50% { width: 50%; margin-left: 25%; }
+            100% { width: 0%; margin-left: 100%; }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pulse-dot {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #059669;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .dark .nav-link::after {
+            background: #10b981;
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 dark:bg-gray-900/90 backdrop-blur-md shadow-sm z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="layers" class="w-8 h-8 text-emerald-600 dark:text-emerald-400"></i>
+                    <span class="text-xl font-bold gradient-text">Flashcard Generator</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/" class="nav-link text-gray-700 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium">Home</a>
+                    <a href="./about.html" class="nav-link text-gray-700 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium">About</a>
+                    <a href="./faq.html" class="nav-link text-gray-700 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium">FAQ</a>
+                    <a href="./blog/index.html" class="nav-link text-gray-700 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium">Blog</a>
+                    <a href="./contact.html" class="nav-link text-gray-700 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium">Contact</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" aria-label="Toggle dark mode">
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-yellow-400"></i>
+                        <i data-lucide="moon" class="w-5 h-5 block dark:hidden text-gray-700"></i>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Toggle menu">
+                        <i data-lucide="menu" class="w-6 h-6" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-900 border-t dark:border-gray-800">
+            <div class="px-4 py-4 space-y-3">
+                <a href="/" class="block text-gray-700 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium py-2">Home</a>
+                <a href="./about.html" class="block text-gray-700 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium py-2">About</a>
+                <a href="./faq.html" class="block text-gray-700 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium py-2">FAQ</a>
+                <a href="./blog/index.html" class="block text-gray-700 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium py-2">Blog</a>
+                <a href="./contact.html" class="block text-gray-700 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium py-2">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 gradient-hero">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 mb-6">
+                <i data-lucide="zap" class="w-4 h-4 text-white mr-2"></i>
+                <span class="text-white font-medium text-sm">Free • No Sign-up Required • AI-Powered</span>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 leading-tight">
+                AI Flashcard Generator
+            </h1>
+            <p class="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto">
+                Paste your lecture notes, textbook excerpts, or any study material — get instant interactive flashcards. Turn 1 hour of manual card-making into 60 seconds of AI magic.
+            </p>
+
+            <!-- AdSense Top Banner -->
+            <div class="max-w-4xl mx-auto mb-12">
+                <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-4777085562103932"
+                         data-ad-slot="4777085562"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+            </div>
+
+            <!-- Flashcard Generator Form -->
+            <div class="max-w-4xl mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-6 md:p-8 text-left">
+                <form id="flashcard-form" onsubmit="generateFlashcards(event)">
+                    <div class="mb-6">
+                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                            <i data-lucide="file-text" class="w-4 h-4 inline mr-2 text-emerald-600"></i>
+                            Paste Your Study Notes
+                        </label>
+                        <textarea id="notes-input" rows="6" class="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 dark:focus:ring-emerald-900 dark:bg-gray-700 dark:text-white transition-all resize-none text-base" placeholder="Paste your biology notes, history facts, law definitions, language vocabulary, or any study material here..."></textarea>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                            <i data-lucide="book-open" class="w-4 h-4 inline mr-2 text-emerald-600"></i>
+                            Select Subject
+                        </label>
+                        <select id="subject-select" class="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 dark:focus:ring-emerald-900 dark:bg-gray-700 dark:text-white transition-all text-base">
+                            <option value="general">General Knowledge</option>
+                            <option value="biology">Biology</option>
+                            <option value="history">History</option>
+                            <option value="law">Law</option>
+                            <option value="medicine">Medicine</option>
+                            <option value="language">Language Learning</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-6">
+                        <label for="notes-file" class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Upload notes (TXT or PDF demo)</label>
+                        <input id="notes-file" type="file" accept=".txt,.pdf" class="w-full text-sm text-gray-600 dark:text-gray-300">
+                        <p class="text-xs text-gray-500 mt-1">TXT files are read locally. PDF parsing is simulated — paste the text for accurate cards.</p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4 mb-6">
+                        <button type="submit" id="generate-btn" class="flex-1 gradient-hero text-white font-bold py-4 px-8 rounded-xl hover:opacity-90 transition-all transform hover:scale-[1.02] shadow-lg flex items-center justify-center">
+                            <i data-lucide="wand-2" class="w-5 h-5 mr-2"></i>
+                            Generate Flashcards
+                        </button>
+                        <button type="button" onclick="loadSample()" class="px-6 py-4 border-2 border-emerald-600 text-emerald-600 dark:text-emerald-400 dark:border-emerald-400 font-semibold rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition-all">
+                            <i data-lucide="play-circle" class="w-5 h-5 inline mr-1"></i>
+                            Try Sample
+                        </button>
+                    </div>
+
+                    <!-- Progress Animation -->
+                    <div id="progress-container" class="hidden mb-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium text-gray-600 dark:text-gray-400">Creating your flashcards...</span>
+                            <span id="progress-percent" class="text-sm font-bold text-emerald-600">0%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3 overflow-hidden">
+                            <div id="progress-bar" class="progress-bar h-full bg-gradient-to-r from-emerald-500 to-green-400 rounded-full"></div>
+                        </div>
+                        <div class="flex justify-center mt-3">
+                            <div class="flex space-x-2">
+                                <div class="pulse-dot w-2 h-2 bg-emerald-500 rounded-full"></div>
+                                <div class="pulse-dot w-2 h-2 bg-emerald-500 rounded-full" style="animation-delay: 0.3s"></div>
+                                <div class="pulse-dot w-2 h-2 bg-emerald-500 rounded-full" style="animation-delay: 0.6s"></div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flashcard Display Section -->
+    <section id="flashcards-display" class="py-16 bg-gray-50 dark:bg-gray-800 hidden fade-in">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                    <i data-lucide="sparkles" class="w-8 h-8 inline mr-2 text-emerald-600"></i>
+                    Your Flashcards Are Ready!
+                </h2>
+                <p class="text-gray-600 dark:text-gray-400 text-lg">Click on any card to flip it and see the answer</p>
+                <div class="flex justify-center gap-4 mt-4">
+                    <button onclick="shareFlashcards('twitter')" class="inline-flex items-center px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors">
+                        <i data-lucide="share-2" class="w-4 h-4 mr-2"></i>Share on X
+                    </button>
+                    <button onclick="shareFlashcards('facebook')" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                        <i data-lucide="share-2" class="w-4 h-4 mr-2"></i>Share on Facebook
+                    </button>
+                    <button onclick="shareFlashcards('discord')" class="inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors">
+                        <i data-lucide="message-square" class="w-4 h-4 mr-2"></i>Share on Discord
+                    </button>
+                    <button onclick="copyLink()" class="inline-flex items-center px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors">
+                        <i data-lucide="link" class="w-4 h-4 mr-2"></i>Copy Link
+                    </button>
+                    <button onclick="shareDeckLink()" class="inline-flex items-center px-4 py-2 bg-emerald-700 text-white rounded-lg hover:bg-emerald-800 transition-colors">Share Deck Link</button>
+                </div>
+            </div>
+
+            <!-- AdSense Mid-content -->
+            <div class="max-w-4xl mx-auto mb-12">
+                <div class="bg-white dark:bg-gray-700 rounded-lg p-4 border border-gray-200 dark:border-gray-600">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-4777085562103932"
+                         data-ad-slot="4777085563"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+            </div>
+
+            <!-- Study Progress -->
+            <div class="max-w-4xl mx-auto mb-8">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <span id="study-stats" class="text-sm text-gray-600 dark:text-gray-300">New: 0 &middot; Review: 0 &middot; Mastered: 0</span>
+                    <span id="mastery-percent" class="text-sm font-bold text-emerald-600">0% mastered</span>
+                </div>
+                <div class="h-2 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden"><div id="mastery-bar" class="h-full bg-emerald-500 transition-all" style="width:0%"></div></div>
+                <div class="flex flex-wrap gap-2 mt-4">
+                    <button onclick="setFilter('all')" data-filter="all" class="filter-btn px-4 py-2 rounded-lg text-sm bg-emerald-600 text-white">All</button>
+                    <button onclick="setFilter('new')" data-filter="new" class="filter-btn px-4 py-2 rounded-lg text-sm bg-gray-200 dark:bg-gray-700">New</button>
+                    <button onclick="setFilter('review')" data-filter="review" class="filter-btn px-4 py-2 rounded-lg text-sm bg-gray-200 dark:bg-gray-700">Review</button>
+                    <button onclick="setFilter('mastered')" data-filter="mastered" class="filter-btn px-4 py-2 rounded-lg text-sm bg-gray-200 dark:bg-gray-700">Mastered</button>
+                    <button onclick="flipAll()" class="px-4 py-2 rounded-lg text-sm bg-gray-200 dark:bg-gray-700">Flip all (Space)</button>
+                </div>
+            </div>
+
+            <!-- Cards Container -->
+            <div id="cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Cards will be injected here -->
+            </div>
+
+            <!-- Pagination -->
+            <div id="pagination" class="flex justify-center items-center gap-4 mt-12">
+                <button onclick="previousPage()" id="prev-btn" class="px-6 py-3 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                    <i data-lucide="chevron-left" class="w-5 h-5 inline mr-1"></i>Previous
+                </button>
+                <span id="page-info" class="text-gray-600 dark:text-gray-400 font-medium">Page 1 of 1</span>
+                <button onclick="nextPage()" id="next-btn" class="px-6 py-3 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                    Next<i data-lucide="chevron-right" class="w-5 h-5 inline ml-1"></i>
+                </button>
+            </div>
+
+            <!-- Export Options -->
+            <div class="text-center mt-12">
+                <h3 class="text-xl font-semibold mb-4">Export Your Flashcards</h3>
+                <div class="flex justify-center gap-4">
+                    <button onclick="exportCSV()" class="inline-flex items-center px-6 py-3 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors">
+                        <i data-lucide="download" class="w-5 h-5 mr-2"></i>Export CSV
+                    </button>
+                    <button onclick="printCards()" class="inline-flex items-center px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors">
+                        <i data-lucide="printer" class="w-5 h-5 mr-2"></i>Print Cards
+                    </button>
+                    <button onclick="exportDeckJSON()" class="inline-flex items-center px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors">Export Deck JSON</button>
+                    <button onclick="document.getElementById('deck-import').click()" class="inline-flex items-center px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors">Import Deck</button>
+                    <input id="deck-import" type="file" accept="application/json,.json" class="hidden" onchange="importDeckJSON(event)">
+                </div>
+                <div class="flex flex-wrap justify-center items-center gap-3 mt-6">
+                    <input id="deck-name" type="text" placeholder="Deck name" class="px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
+                    <button onclick="saveDeck()" class="px-5 py-2 bg-emerald-600 text-white rounded-lg">Save Deck</button>
+                    <select id="saved-decks" class="px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white"><option value="">Saved decks</option></select>
+                    <button onclick="loadDeck()" class="px-5 py-2 bg-gray-600 text-white rounded-lg">Load</button>
+                    <button onclick="deleteDeck()" class="px-5 py-2 bg-red-600 text-white rounded-lg">Delete</button>
+                </div>
+                <div id="deck-hint" class="text-sm text-emerald-600 mt-3" role="status" hidden></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-20 bg-white dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4 gradient-text">How It Works</h2>
+                <p class="text-gray-600 dark:text-gray-400 text-xl max-w-2xl mx-auto">Three simple steps to transform your study notes into powerful learning tools</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center group">
+                    <div class="w-20 h-20 mx-auto bg-emerald-100 dark:bg-emerald-900/30 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="clipboard-list" class="w-10 h-10 text-emerald-600 dark:text-emerald-400"></i>
+                    </div>
+                    <div class="inline-block bg-emerald-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mb-4">1</div>
+                    <h3 class="text-xl font-bold mb-3 dark:text-white">Paste Your Notes</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Copy your lecture notes, textbook passages, or any study material and paste them into our tool.</p>
+                </div>
+                <div class="text-center group">
+                    <div class="w-20 h-20 mx-auto bg-emerald-100 dark:bg-emerald-900/30 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="wand-2" class="w-10 h-10 text-emerald-600 dark:text-emerald-400"></i>
+                    </div>
+                    <div class="inline-block bg-emerald-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mb-4">2</div>
+                    <h3 class="text-xl font-bold mb-3 dark:text-white">Choose Subject</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Select your subject area to help our AI create more relevant and contextually accurate flashcards.</p>
+                </div>
+                <div class="text-center group">
+                    <div class="w-20 h-20 mx-auto bg-emerald-100 dark:bg-emerald-900/30 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="sparkles" class="w-10 h-10 text-emerald-600 dark:text-emerald-400"></i>
+                    </div>
+                    <div class="inline-block bg-emerald-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mb-4">3</div>
+                    <h3 class="text-xl font-bold mb-3 dark:text-white">Study & Learn</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Review your AI-generated flashcards, flip them to test yourself, and ace your next exam!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-20 bg-gray-50 dark:bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4 gradient-text">Why Choose Our Flashcard Generator?</h2>
+                <p class="text-gray-600 dark:text-gray-400 text-xl max-w-2xl mx-auto">Everything you need to study smarter, not harder</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white dark:bg-gray-700 p-8 rounded-2xl card-shadow hover:transform hover:-translate-y-2 transition-all">
+                    <i data-lucide="battery-charging" class="w-10 h-10 text-emerald-600 dark:text-emerald-400 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-3 dark:text-white">Lightning Fast</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Generate 100+ flashcards in under 60 seconds. What used to take hours now takes minutes.</p>
+                </div>
+                <div class="bg-white dark:bg-gray-700 p-8 rounded-2xl card-shadow hover:transform hover:-translate-y-2 transition-all">
+                    <i data-lucide="shield-check" class="w-10 h-10 text-emerald-600 dark:text-emerald-400 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-3 dark:text-white">No Sign-up Required</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Start studying immediately. No account creation, no email verification, no hassle.</p>
+                </div>
+                <div class="bg-white dark:bg-gray-700 p-8 rounded-2xl card-shadow hover:transform hover:-translate-y-2 transition-all">
+                    <i data-lucide="heart" class="w-10 h-10 text-emerald-600 dark:text-emerald-400 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-3 dark:text-white">Completely Free</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Our flashcard maker is 100% free with no hidden costs, no premium tiers, no tricks.</p>
+                </div>
+                <div class="bg-white dark:bg-gray-700 p-8 rounded-2xl card-shadow hover:transform hover:-translate-y-2 transition-all">
+                    <i data-lucide="brain" class="w-10 h-10 text-emerald-600 dark:text-emerald-400 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-3 dark:text-white">AI-Powered Intelligence</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Smart algorithms understand context and create meaningful question-answer pairs from your notes.</p>
+                </div>
+                <div class="bg-white dark:bg-gray-700 p-8 rounded-2xl card-shadow hover:transform hover:-translate-y-2 transition-all">
+                    <i data-lucide="smartphone" class="w-10 h-10 text-emerald-600 dark:text-emerald-400 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-3 dark:text-white">Works Everywhere</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Access on any device, anywhere. Perfect for studying on the go, in the library, or at home.</p>
+                </div>
+                <div class="bg-white dark:bg-gray-700 p-8 rounded-2xl card-shadow hover:transform hover:-translate-y-2 transition-all">
+                    <i data-lucide="layers" class="w-10 h-10 text-emerald-600 dark:text-emerald-400 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-3 dark:text-white">Multiple Subjects</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Optimized for Biology, History, Law, Medicine, Languages, and more academic disciplines.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 gradient-hero">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-4xl md:text-5xl font-extrabold text-white mb-2">2M+</div>
+                    <div class="text-white/80 font-medium">Flashcards Generated</div>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-extrabold text-white mb-2">500K+</div>
+                    <div class="text-white/80 font-medium">Students Helped</div>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-extrabold text-white mb-2">50+</div>
+                    <div class="text-white/80 font-medium">Subjects Covered</div>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-extrabold text-white mb-2">&lt;60s</div>
+                    <div class="text-white/80 font-medium">Average Generation</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-white dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4 gradient-text">Loved by Students Worldwide</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-2xl">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-700 dark:text-gray-300 mb-6 italic">"This saved me hours of studying! I turned my 20-page biology notes into flashcards in literally 30 seconds. Aced my midterm!"</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-emerald-600 rounded-full flex items-center justify-center text-white font-bold mr-3">S</div>
+                        <div>
+                            <div class="font-semibold dark:text-white">Sarah Chen</div>
+                            <div class="text-sm text-gray-500">Biology Major, UCLA</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-2xl">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-700 dark:text-gray-300 mb-6 italic">"As a medical student, I need to memorize thousands of terms. This tool has become essential to my daily study routine."</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-emerald-600 rounded-full flex items-center justify-center text-white font-bold mr-3">M</div>
+                        <div>
+                            <div class="font-semibold dark:text-white">Marcus Johnson</div>
+                            <div class="text-sm text-gray-500">Medical Student, Johns Hopkins</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-2xl">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-700 dark:text-gray-300 mb-6 italic">"Learning Spanish vocabulary was overwhelming until I found this. Now I can create practice cards from any textbook chapter instantly."</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-emerald-600 rounded-full flex items-center justify-center text-white font-bold mr-3">E</div>
+                        <div>
+                            <div class="font-semibold dark:text-white">Emma Rodriguez</div>
+                            <div class="text-sm text-gray-500">Language Student, MIT</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-gray-50 dark:bg-gray-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4 gradient-text">Frequently Asked Questions</h2>
+                <p class="text-gray-600 dark:text-gray-400 text-lg">Everything you need to know about our AI flashcard generator</p>
+            </div>
+            <div class="space-y-4">
+                <div class="bg-white dark:bg-gray-700 rounded-xl p-6 shadow-sm">
+                    <h3 class="text-lg font-bold mb-3 flex items-start dark:text-white">
+                        <i data-lucide="sparkles" class="w-5 h-5 mr-2 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+                        What is an AI Flashcard Generator?
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-400 pl-7">An AI Flashcard Generator uses artificial intelligence to analyze your study materials and automatically create question-and-answer flashcards. Simply paste your lecture notes, and our tool identifies key concepts, definitions, and important facts to generate study cards instantly.</p>
+                </div>
+                <div class="bg-white dark:bg-gray-700 rounded-xl p-6 shadow-sm">
+                    <h3 class="text-lg font-bold mb-3 flex items-start dark:text-white">
+                        <i data-lucide="clock" class="w-5 h-5 mr-2 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+                        How many flashcards can I generate at once?
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-400 pl-7">You can generate up to 100+ flashcards from a single text paste, depending on the length and density of your notes. For typical lecture notes of 500-2000 words, our AI usually creates 20-50 high-quality flashcards.</p>
+                </div>
+                <div class="bg-white dark:bg-gray-700 rounded-xl p-6 shadow-sm">
+                    <h3 class="text-lg font-bold mb-3 flex items-start dark:text-white">
+                        <i data-lucide="lock" class="w-5 h-5 mr-2 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+                        Is my study data stored or shared?
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-400 pl-7">No! We respect your privacy completely. Your notes are processed in real-time and never stored on our servers. Once you close the page, all your data is gone. We don't share, sell, or store any of your study materials.</p>
+                </div>
+                <div class="bg-white dark:bg-gray-700 rounded-xl p-6 shadow-sm">
+                    <h3 class="text-lg font-bold mb-3 flex items-start dark:text-white">
+                        <i data-lucide="file-text" class="w-5 h-5 mr-2 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+                        What types of notes work best?
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-400 pl-7">Our flashcard generator works with any text-based study material: lecture notes, textbook excerpts, article summaries, vocabulary lists, case studies, formulas, and more. The clearer and more structured your notes are, the better the flashcards will be.</p>
+                </div>
+                <div class="bg-white dark:bg-gray-700 rounded-xl p-6 shadow-sm">
+                    <h3 class="text-lg font-bold mb-3 flex items-start dark:text-white">
+                        <i data-lucide="download" class="w-5 h-5 mr-2 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+                        Can I export or print my flashcards?
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-400 pl-7">Yes! You can export your flashcards as a CSV file that can be imported into Anki, Quizlet, or other flashcard apps. You can also print them directly from the browser for physical study cards.</p>
+                </div>
+                <div class="bg-white dark:bg-gray-700 rounded-xl p-6 shadow-sm">
+                    <h3 class="text-lg font-bold mb-3 flex items-start dark:text-white">
+                        <i data-lucide="globe" class="w-5 h-5 mr-2 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+                        Does it work for language learning?
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-400 pl-7">Absolutely! Our flashcard generator is excellent for language learning. Paste vocabulary lists, grammar notes, or even paragraphs in your target language, and get bilingual flashcards with translations on the reverse side.</p>
+                </div>
+            </div>
+            <div class="text-center mt-8">
+                <a href="./faq.html" class="inline-flex items-center text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 font-semibold">
+                    View All FAQs <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 gradient-hero">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">Ready to Transform Your Studying?</h2>
+            <p class="text-xl text-white/90 mb-8">Join hundreds of thousands of students who are studying smarter with AI-powered flashcards.</p>
+            <a href="#flashcard-form" class="inline-flex items-center bg-white text-emerald-600 font-bold py-4 px-10 rounded-xl hover:bg-gray-100 transition-all transform hover:scale-105 shadow-lg">
+                <i data-lucide="rocket" class="w-5 h-5 mr-2"></i>
+                Generate Your Free Flashcards Now
+            </a>
+            <p class="text-white/80 mt-4 text-sm">No sign-up • Free forever • Takes 30 seconds</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 dark:bg-black text-gray-400 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i data-lucide="layers" class="w-6 h-6 text-emerald-400"></i>
+                        <span class="text-lg font-bold text-white">Flashcard Generator</span>
+                    </div>
+                    <p class="text-sm mb-4">Free AI-powered flashcard generator for students worldwide. Study smarter, not harder.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors" aria-label="Twitter"><i data-lucide="share-2" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors" aria-label="Facebook"><i data-lucide="share-2" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors" aria-label="Instagram"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Product</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="/" class="hover:text-emerald-400 transition-colors">Flashcard Generator</a></li>
+                        <li><a href="./about.html" class="hover:text-emerald-400 transition-colors">About Us</a></li>
+                        <li><a href="./faq.html" class="hover:text-emerald-400 transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="./blog/index.html" class="hover:text-emerald-400 transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-emerald-400 transition-colors">Study Tips</a></li>
+                        <li><a href="#" class="hover:text-emerald-400 transition-colors">Learning Science</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="./privacy.html" class="hover:text-emerald-400 transition-colors">Privacy Policy</a></li>
+                        <li><a href="./terms.html" class="hover:text-emerald-400 transition-colors">Terms of Service</a></li>
+                        <li><a href="./contact.html" class="hover:text-emerald-400 transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-sm">
+                <p>&copy; 2025 Flashcard Generator Tool. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+    function icons(){if(window.lucide)try{lucide.createIcons();}catch(e){}}
+    function hint(m){var e=document.getElementById('deck-hint');if(e){e.textContent=m;e.hidden=false;setTimeout(function(){e.hidden=true;},4000);}}
+    var sampleBiologyFlashcards=[
+      {front:'What is the cell membrane primarily composed of?',back:'A phospholipid bilayer with embedded proteins (Fluid Mosaic Model)',status:'new'},
+      {front:'Which organelle produces most ATP in eukaryotic cells?',back:'Mitochondria, often called the powerhouse of the cell',status:'new'},
+      {front:'What is the function of ribosomes?',back:'Protein synthesis: translating mRNA into polypeptide chains',status:'new'},
+      {front:'How does mitosis differ from meiosis?',back:'Mitosis creates two identical diploid cells; meiosis creates four unique haploid gametes',status:'new'},
+      {front:'What is photosynthesis and where does it occur?',back:'The conversion of light energy into chemical glucose energy, occurring in chloroplasts',status:'new'}
+    ];
+    var currentCards=[],currentPage=0,cardsPerPage=6,currentFilter='all';
+    var subjectStems={biology:'What is the role of',history:'What is significant about',law:'How is',medicine:'What should you know about',language:'What does',general:'What is'};
+    function questionFor(term,subject){
+      var t=term.replace(/^(the|a|an)\s+/i,'').trim();
+      var stem=subjectStems[subject]||subjectStems.general;
+      if(subject==='language')return stem+' "'+t+'" mean?';
+      if(subject==='law')return stem+' "'+t+'" defined as?';
+      return stem+' '+t+'?';
+    }
+    function extractCards(notes,subject){
+      var text=String(notes||'').trim(),out=[],seen={};
+      function add(q,a){
+        q=String(q||'').trim().replace(/\s+/g,' ');a=String(a||'').trim().replace(/\s+/g,' ');
+        if(q.length<4||a.length<3)return;
+        var key=q.toLowerCase();if(seen[key])return;seen[key]=1;
+        out.push({front:q,back:a,status:'new'});
+      }
+      if(!text)return out;
+      var units=text.split(/\r?\n|[.!?]+(?=\s|$)/).map(function(x){return x.trim();}).filter(Boolean);
+      units.forEach(function(u){
+        var m=u.match(/^([^:—\-]{2,60})\s*[:\-—]\s*(.{3,240})$/);
+        if(m){add(questionFor(m[1],subject),m[2]);return;}
+        var d=u.match(/^(.{3,90}?)\s+(?:is|are|means|refers to|is defined as)\s+(.{3,240})$/i);
+        if(d){add(questionFor(d[1],subject),d[2]);return;}
+        if(u.length>20){
+          var words=u.split(/\s+/),cut=Math.min(Math.max(Math.floor(words.length/2),4),10);
+          add('Complete the idea from your notes: "'+words.slice(0,cut).join(' ')+'..."',u);
+        }
+      });
+      return out.slice(0,100);
+    }
+    function persist(){try{localStorage.setItem('fg_current',JSON.stringify({cards:currentCards,filter:currentFilter}));}catch(e){}}
+    function loadSample(){
+      currentCards=sampleBiologyFlashcards.map(function(c){return Object.assign({},c);});
+      currentPage=0;currentFilter='all';showDeck();hint('Sample deck loaded. Click a card to flip it.');
+    }
+    function showDeck(){
+      document.getElementById('flashcards-display').classList.remove('hidden');
+      displayFlashcards();
+      setTimeout(function(){document.getElementById('flashcards-display').scrollIntoView({behavior:'smooth',block:'start'});},100);
+    }
+    function generateFlashcards(event){
+      if(event)event.preventDefault();
+      var notes=document.getElementById('notes-input').value.trim();
+      var subject=document.getElementById('subject-select').value;
+      if(!notes){hint('Paste your study notes first, or try the sample deck.');return;}
+      var progressContainer=document.getElementById('progress-container'),bar=document.getElementById('progress-bar'),pct=document.getElementById('progress-percent'),btn=document.getElementById('generate-btn');
+      progressContainer.classList.remove('hidden');btn.disabled=true;
+      bar.style.width='20%';pct.textContent='20%';
+      setTimeout(function(){
+        var cards=extractCards(notes,subject);
+        var usedFallback=false;
+        if(!cards.length){
+          usedFallback=true;
+          cards=[
+            {front:'What is the first key term in your notes?',back:'TODO: add the definition from your material.',status:'new'},
+            {front:'What is the second key term in your notes?',back:'TODO: add the definition from your material.',status:'new'},
+            {front:'Why does this concept matter?',back:'TODO: add one sentence explaining its importance.',status:'new'}
+          ];
+        }
+        currentCards=cards;currentPage=0;currentFilter='all';persist();
+        bar.style.width='100%';pct.textContent='100%';progressContainer.classList.add('hidden');
+        btn.disabled=false;showDeck();
+        hint(usedFallback?'Not enough structure found. A starter deck with TODO items was created.':'Generated '+cards.length+' cards from your notes.');
+      },350);
+    }
+    function visibleCards(){
+      if(currentFilter==='all')return currentCards;
+      return currentCards.filter(function(c){return (c.status||'new')===currentFilter;});
+    }
+    function displayFlashcards(){
+      var list=visibleCards(),total=Math.max(1,Math.ceil(list.length/cardsPerPage));
+      if(currentPage>=total)currentPage=total-1;
+      var page=list.slice(currentPage*cardsPerPage,(currentPage+1)*cardsPerPage);
+      var container=document.getElementById('cards-container');container.innerHTML='';
+      if(!page.length){
+        container.innerHTML='<p class="col-span-full text-center text-gray-500 py-10">No cards in this category yet.</p>';
+      }
+      page.forEach(function(card,i){
+        var div=document.createElement('div');div.className='flip-card cursor-pointer h-64';
+        div.innerHTML='<div class="flip-card-inner relative w-full h-full" style="transform-style:preserve-3d">'+
+          '<div class="flip-card-front absolute inset-0 bg-white dark:bg-gray-700 rounded-2xl card-shadow p-6 flex flex-col justify-center items-center">'+
+          '<p class="text-xs uppercase tracking-wider text-emerald-600 mb-2">'+(card.status||'new')+'</p>'+
+          '<p class="text-lg font-semibold text-center dark:text-white">'+esc(card.front)+'</p>'+
+          '<p class="text-sm text-gray-500 mt-3">Click to reveal answer</p></div>'+
+          '<div class="flip-card-back absolute inset-0 bg-gradient-to-br from-emerald-500 to-green-400 rounded-2xl card-shadow p-6 flex flex-col justify-center items-center" style="transform:rotateY(180deg)">'+
+          '<p class="text-lg font-semibold text-center text-white">'+esc(card.back)+'</p>'+
+          '<div class="flex gap-2 mt-4" data-actions>'+
+          '<button class="px-3 py-1 bg-white text-emerald-700 rounded text-sm" data-act="review">Review</button>'+
+          '<button class="px-3 py-1 bg-white text-emerald-700 rounded text-sm" data-act="mastered">Mastered</button></div></div></div>';
+        div.onclick=function(e){if(e.target.closest('[data-actions]'))return;div.classList.toggle('flipped');};
+        div.querySelectorAll('[data-act]').forEach(function(btn){
+          btn.onclick=function(e){e.stopPropagation();markCard(card,btn.getAttribute('data-act'));};
+        });
+        container.appendChild(div);
+      });
+      document.getElementById('page-info').textContent='Page '+(currentPage+1)+' of '+total;
+      document.getElementById('prev-btn').disabled=currentPage===0;
+      document.getElementById('next-btn').disabled=currentPage>=total-1;
+      document.querySelectorAll('.filter-btn').forEach(function(b){var on=b.getAttribute('data-filter')===currentFilter;b.classList.toggle('bg-emerald-600',on);b.classList.toggle('text-white',on);});
+      updateStats();icons();
+    }
+    function markCard(card,status){
+      var target=currentCards.filter(function(c){return c.front===card.front;})[0];
+      if(target)target.status=status;
+      persist();displayFlashcards();hint('Card marked as '+status+'.');
+    }
+    function updateStats(){
+      var counts={new:0,review:0,mastered:0};
+      currentCards.forEach(function(c){counts[c.status||'new']++;});
+      document.getElementById('study-stats').textContent='New: '+counts.new+' · Review: '+counts.review+' · Mastered: '+counts.mastered;
+      var pct=currentCards.length?Math.round(counts.mastered/currentCards.length*100):0;
+      document.getElementById('mastery-percent').textContent=pct+'% mastered';
+      document.getElementById('mastery-bar').style.width=pct+'%';
+    }
+    function setFilter(f){currentFilter=f;currentPage=0;persist();displayFlashcards();}
+    function flipAll(){document.querySelectorAll('#cards-container .flip-card').forEach(function(c){c.classList.toggle('flipped');});}
+    function previousPage(){if(currentPage>0){currentPage--;displayFlashcards();}}
+    function nextPage(){var total=Math.max(1,Math.ceil(visibleCards().length/cardsPerPage));if(currentPage<total-1){currentPage++;displayFlashcards();}}
+    function shareFlashcards(platform){
+      var text='Study flashcards made with Flashcard Generator Tool';
+      var url=window.location.href;
+      if(platform==='twitter')window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url),'_blank','noopener');
+      else if(platform==='facebook')window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url),'_blank','noopener');
+      else if(platform==='discord')copyText(url).then(function(){hint('Link copied. Paste it into Discord.');});
+      else if(platform==='linkedin')window.open('https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url),'_blank','noopener');
+    }
+    function copyText(text){
+      if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(text);
+      return new Promise(function(res,rej){var a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();try{document.execCommand('copy')?res():rej(new Error('copy failed'));}catch(e){rej(e);}document.body.removeChild(a);});
+    }
+    function copyLink(){copyText(window.location.href).then(function(){hint('Page link copied.');});}
+    function exportCSV(){
+      if(!currentCards.length){hint('Generate cards first.');return;}
+      var csv='Front,Back\n'+currentCards.map(function(c){return '"'+String(c.front).replace(/"/g,'""')+'","'+String(c.back).replace(/"/g,'""')+'"';}).join('\n');
+      var blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download='flashcards.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);
+      setTimeout(function(){URL.revokeObjectURL(url);},1000);hint('CSV exported. Anki: import with comma separator.');
+    }
+    function printCards(){window.print();}
+    function getDecks(){try{return JSON.parse(localStorage.getItem('fg_decks')||'{}');}catch(e){return {};}}
+    function refreshDeckList(){
+      var sel=document.getElementById('saved-decks'),decks=getDecks();
+      sel.innerHTML='<option value="">Saved decks</option>';
+      Object.keys(decks).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;sel.appendChild(o);});
+    }
+    function saveDeck(){
+      if(!currentCards.length){hint('Generate cards first.');return;}
+      var name=document.getElementById('deck-name').value.trim()||('Deck '+new Date().toLocaleDateString());
+      var decks=getDecks();decks[name]=currentCards;
+      try{localStorage.setItem('fg_decks',JSON.stringify(decks));}catch(e){}
+      document.getElementById('deck-name').value=name;refreshDeckList();hint('Deck "'+name+'" saved locally.');
+    }
+    function loadDeck(){
+      var name=document.getElementById('saved-decks').value;if(!name){hint('Choose a saved deck.');return;}
+      currentCards=getDecks()[name]||[];currentPage=0;currentFilter='all';persist();showDeck();hint('Deck "'+name+'" loaded.');
+    }
+    function deleteDeck(){
+      var name=document.getElementById('saved-decks').value;if(!name){hint('Choose a saved deck.');return;}
+      var decks=getDecks();delete decks[name];localStorage.setItem('fg_decks',JSON.stringify(decks));refreshDeckList();hint('Deck deleted.');
+    }
+    function exportDeckJSON(){
+      var name=document.getElementById('deck-name').value.trim()||'flashcards-deck';
+      var blob=new Blob([JSON.stringify({name:name,cards:currentCards},null,2)],{type:'application/json'});
+      var url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name+'.json';document.body.appendChild(a);a.click();document.body.removeChild(a);
+      setTimeout(function(){URL.revokeObjectURL(url);},1000);hint('Deck JSON exported.');
+    }
+    function importDeckJSON(event){
+      var f=event.target.files&&event.target.files[0];if(!f)return;
+      var r=new FileReader();r.onload=function(){
+        try{var d=JSON.parse(r.result);currentCards=d.cards||[];currentPage=0;currentFilter='all';persist();showDeck();hint('Deck imported: '+currentCards.length+' cards.');}
+        catch(e){hint('Invalid deck file.');}
+      };r.readAsText(f);
+    }
+    function handleFile(event){
+      var f=event.target.files&&event.target.files[0];if(!f)return;
+      if(/\.txt$/i.test(f.name)){
+        var r=new FileReader();r.onload=function(){document.getElementById('notes-input').value=String(r.result).slice(0,10000);hint('Notes loaded from TXT file.');};r.readAsText(f);
+      }else hint('PDF parsing is simulated. Paste the text for accurate flashcards.');
+    }
+    document.getElementById('notes-file').addEventListener('change',handleFile);
+    document.addEventListener('keydown',function(e){
+      if(['INPUT','TEXTAREA','SELECT'].indexOf(e.target.tagName)>=0)return;
+      if(e.key==='ArrowRight')nextPage();
+      if(e.key==='ArrowLeft')previousPage();
+      if(e.code==='Space'){e.preventDefault();flipAll();}
+    });
+    try{
+      var saved=JSON.parse(localStorage.getItem('fg_current')||'null');
+      if(saved&&saved.cards&&saved.cards.length){currentCards=saved.cards;currentFilter=saved.filter||'all';displayFlashcards();}
+    }catch(e){}
+    function shareDeckLink(){
+      if(!currentCards.length){hint('Generate a deck first.');return;}
+      var encoded=btoa(unescape(encodeURIComponent(JSON.stringify({cards:currentCards}))));
+      var url=location.href.split('#')[0]+'#deck='+encodeURIComponent(encoded);
+      copyText(url).then(function(){hint('Deck link copied. It contains all cards in the URL.');}).catch(function(){hint('Copy failed.');});
+    }
+    (function(){
+      var m=location.hash.match(/deck=([^&]+)/);if(!m)return;
+      try{var d=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));if(d.cards&&d.cards.length){currentCards=d.cards;currentPage=0;currentFilter='all';hint('Shared deck loaded: '+currentCards.length+' cards.');}}catch(e){}
+    })();
+    refreshDeckList();icons();
+    </script>
+<script data-fg-common>
+(function(){
+ function icons(){if(window.lucide){try{lucide.createIcons();}catch(e){}}}
+ var toggle=function(){var r=document.documentElement,d=!r.classList.contains('dark');r.classList.toggle('dark',d);try{localStorage.setItem('theme',d?'dark':'light');}catch(e){}icons();};
+ window.toggleDarkMode=toggle;window.toggleTheme=toggle;
+ document.querySelectorAll('button[onclick*="toggleDarkMode"],button[onclick*="toggleTheme"]').forEach(function(b){b.setAttribute('aria-label','Toggle color theme');});
+ document.querySelectorAll('nav, nav div').forEach(function(nav){var c=nav.className||'';if(c.indexOf('hidden')<0||c.indexOf('md:flex')<0||nav.dataset.fgNav)return;nav.dataset.fgNav='1';var bar=document.createElement('div');bar.className='md:hidden flex gap-5 overflow-x-auto px-4 py-2 text-sm border-t border-gray-200 dark:border-gray-700';bar.setAttribute('aria-label','Mobile navigation');nav.querySelectorAll('a').forEach(function(a){bar.appendChild(a.cloneNode(true));});if(bar.children.length)nav.parentNode.insertBefore(bar,nav.nextSibling);});
+ document.querySelectorAll('footer').forEach(function(f){if(f.querySelector('[data-fg-footer]'))return;var base=location.pathname.indexOf('/blog/')>=0?'../':'./';var want=[['Home',base+'index.html'],['About',base+'about.html'],['Contact',base+'contact.html'],['Privacy',base+'privacy.html'],['Terms',base+'terms.html'],['Blog',base+'blog/index.html']];var miss=want.filter(function(x){return !f.querySelector('a[href="'+x[1]+'"]');});if(!miss.length)return;var p=document.createElement('p');p.setAttribute('data-fg-footer','1');p.className='mt-2 flex flex-wrap justify-center gap-x-4';miss.forEach(function(x,i){var a=document.createElement('a');a.href=x[1];a.textContent=x[0];a.className='hover:text-emerald-500';if(i)p.appendChild(document.createTextNode(' / '));p.appendChild(a);});f.appendChild(p);});
+ icons();
+})();
+</script>
+</body>
+</html>

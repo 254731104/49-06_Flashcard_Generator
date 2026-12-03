@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script data-fg-theme>(function(){try{var t=localStorage.getItem('theme');if(t==='light')document.documentElement.classList.remove('dark');else document.documentElement.classList.add('dark');}catch(e){}})();</script>
+    <title>About Us — Flashcard Generator Tool | Mission & Team</title>
+    <meta name="description" content="Learn about Flashcard Generator Tool — our mission to make studying smarter and more accessible for every student worldwide. Free AI-powered flashcards since 2024.">
+    <meta name="keywords" content="flashcard generator about, AI study tool team, mission to learn">
+    <meta name="author" content="Flashcard Generator Tool">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://flashcard-generator-tool.com/about.html">
+    <meta property="og:title" content="About Us — Flashcard Generator Tool">
+    <meta property="og:description" content="Our mission is to make studying smarter and accessible for every student. Join 500K+ learners worldwide.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://flashcard-generator-tool.com/about.html">
+    <meta property="og:image" content="https://flashcard-generator-tool.com/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
+<script>tailwind.config={darkMode:"class"};</script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script>
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+    } else {
+        document.documentElement.classList.remove('dark');
+    }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-text { background: linear-gradient(135deg, #059669, #10b981); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .card-shadow { box-shadow: 0 10px 40px rgba(5, 150, 105, 0.15); }
+        .gradient-hero { background: linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%); }
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: #059669; transition: width 0.3s ease; }
+        .nav-link:hover::after { width: 100%; }
+        .dark .nav-link::after { background: #10b981; }
+    </style>
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 dark:bg-gray-900/90 backdrop-blur-md shadow-sm z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="layers" class="w-8 h-8 text-emerald-600 dark:text-emerald-400"></i>
+                    <a href="/" class="text-xl font-bold gradient-text">Flashcard Generator</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/" class="nav-link text-gray-700 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium">Home</a>
+                    <a href="./about.html" class="nav-link text-emerald-600 dark:text-emerald-400 font-medium">About</a>
+                    <a href="./faq.html" class="nav-link text-gray-700 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium">FAQ</a>
+                    <a href="./blog/index.html" class="nav-link text-gray-700 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium">Blog</a>
+                    <a href="./contact.html" class="nav-link text-gray-700 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium">Contact</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" aria-label="Toggle dark mode">
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-yellow-400"></i>
+                        <i data-lucide="moon" class="w-5 h-5 block dark:hidden text-gray-700"></i>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Toggle menu">
+                        <i data-lucide="menu" class="w-6 h-6" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-900 border-t dark:border-gray-800">
+            <div class="px-4 py-4 space-y-3">
+                <a href="/" class="block text-gray-700 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium py-2">Home</a>
+                <a href="./about.html" class="block text-emerald-600 dark:text-emerald-400 font-medium py-2">About</a>
+                <a href="./faq.html" class="block text-gray-700 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium py-2">FAQ</a>
+                <a href="./blog/index.html" class="block text-gray-700 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium py-2">Blog</a>
+                <a href="./contact.html" class="block text-gray-700 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium py-2">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="pt-28 pb-12 gradient-hero">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4">About Flashcard Generator Tool</h1>
+            <p class="text-xl text-white/90">Making quality study tools accessible to every learner, everywhere</p>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="py-20 bg-white dark:bg-gray-900">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80" alt="Students collaborating on study materials" class="rounded-2xl mx-auto mb-8 shadow-xl w-full max-w-2xl">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Our Mission</h2>
+                <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+                    Flashcard Generator Tool was born from a simple frustration: studying took too long. As university students ourselves, we spent hours manually creating flashcards for exams — copying definitions, rewriting formulas, and organizing study materials by hand.
+                </p>
+                <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+                    We believed there had to be a smarter way. That belief led us to build a free, AI-powered flashcard generator that transforms your study notes into interactive learning cards in seconds — not hours. Our mission is to democratize quality education tools and give every student, regardless of their background or budget, access to powerful study aids.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+                <div class="text-center p-6 bg-gray-50 dark:bg-gray-800 rounded-2xl">
+                    <div class="w-16 h-16 mx-auto bg-emerald-100 dark:bg-emerald-900/30 rounded-2xl flex items-center justify-center mb-4">
+                        <i data-lucide="users" class="w-8 h-8 text-emerald-600 dark:text-emerald-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 dark:text-white">Student-First Approach</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Every feature we build starts with student feedback and real classroom needs.</p>
+                </div>
+                <div class="text-center p-6 bg-gray-50 dark:bg-gray-800 rounded-2xl">
+                    <div class="w-16 h-16 mx-auto bg-emerald-100 dark:bg-emerald-900/30 rounded-2xl flex items-center justify-center mb-4">
+                        <i data-lucide="globe" class="w-8 h-8 text-emerald-600 dark:text-emerald-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 dark:text-white">Global Access</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Serving students in 150+ countries, across every academic discipline imaginable.</p>
+                </div>
+                <div class="text-center p-6 bg-gray-50 dark:bg-gray-800 rounded-2xl">
+                    <div class="w-16 h-16 mx-auto bg-emerald-100 dark:bg-emerald-900/30 rounded-2xl flex items-center justify-center mb-4">
+                        <i data-lucide="heart-handshake" class="w-8 h-8 text-emerald-600 dark:text-emerald-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 dark:text-white">Completely Free</h3>
+                    <p class="text-gray-600 dark:text-gray-400">No premium tiers, no paywalls, no tricks. Education should be accessible to everyone.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Stats -->
+    <section class="py-20 bg-gray-50 dark:bg-gray-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold gradient-text">Our Impact So Far</h2>
+                <p class="text-gray-600 dark:text-gray-400 mt-4 text-lg">Numbers that reflect millions of learners making progress every day</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-4xl md:text-5xl font-extrabold text-emerald-600 mb-2">500K+</div>
+                    <div class="text-gray-600 dark:text-gray-400">Active Students</div>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-extrabold text-emerald-600 mb-2">2M+</div>
+                    <div class="text-gray-600 dark:text-gray-400">Flashcards Generated</div>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-extrabold text-emerald-600 mb-2">150+</div>
+                    <div class="text-gray-600 dark:text-gray-400">Countries Reached</div>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-extrabold text-emerald-600 mb-2">4.8</div>
+                    <div class="text-gray-600 dark:text-gray-400">Average Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="py-20 bg-white dark:bg-gray-900">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold gradient-text mb-4">Our Core Values</h2>
+                <p class="text-gray-600 dark:text-gray-400 text-lg">The principles that guide everything we build and every decision we make</p>
+            </div>
+            <div class="space-y-8">
+                <div class="flex items-start space-x-4">
+                    <div class="w-12 h-12 flex-shrink-0 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl flex items-center justify-center">
+                        <i data-lucide="unlock" class="w-6 h-6 text-emerald-600 dark:text-emerald-400"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 dark:text-white">Accessibility Over Profit</h3>
+                        <p class="text-gray-600 dark:text-gray-400">We believe learning tools should not be locked behind paywalls. Every student deserves access to effective study aids, regardless of their financial situation.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <div class="w-12 h-12 flex-shrink-0 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl flex items-center justify-center">
+                        <i data-lucide="shield" class="w-6 h-6 text-emerald-600 dark:text-emerald-400"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 dark:text-white">Privacy is Non-Negotiable</h3>
+                        <p class="text-gray-600 dark:text-gray-400">Your study notes are yours alone. We never store, share, or sell your data. Period. Your learning journey is private and secure.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <div class="w-12 h-12 flex-shrink-0 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl flex items-center justify-center">
+                        <i data-lucide="trending-up" class="w-6 h-6 text-emerald-600 dark:text-emerald-400"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 dark:text-white">Continuous Improvement</h3>
+                        <p class="text-gray-600 dark:text-gray-400">We constantly refine our AI algorithms based on user feedback and the latest learning science research. Better flashcards, every single day.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 gradient-hero">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">Start Studying Smarter Today</h2>
+            <p class="text-xl text-white/90 mb-8">Join half a million students who are already transforming their study habits with AI-powered flashcards.</p>
+            <a href="/" class="inline-flex items-center bg-white text-emerald-600 font-bold py-4 px-10 rounded-xl hover:bg-gray-100 transition-all transform hover:scale-105 shadow-lg">
+                <i data-lucide="rocket" class="w-5 h-5 mr-2"></i>
+                Generate Free Flashcards
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 dark:bg-black text-gray-400 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i data-lucide="layers" class="w-6 h-6 text-emerald-400"></i>
+                        <span class="text-lg font-bold text-white">Flashcard Generator</span>
+                    </div>
+                    <p class="text-sm mb-4">Free AI-powered flashcard generator for students worldwide. Study smarter, not harder.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors" aria-label="Twitter"><i data-lucide="share-2" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors" aria-label="Facebook"><i data-lucide="share-2" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors" aria-label="Instagram"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Product</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="/" class="hover:text-emerald-400 transition-colors">Flashcard Generator</a></li>
+                        <li><a href="./about.html" class="hover:text-emerald-400 transition-colors">About Us</a></li>
+                        <li><a href="./faq.html" class="hover:text-emerald-400 transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="./blog/index.html" class="hover:text-emerald-400 transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-emerald-400 transition-colors">Study Tips</a></li>
+                        <li><a href="#" class="hover:text-emerald-400 transition-colors">Learning Science</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="./privacy.html" class="hover:text-emerald-400 transition-colors">Privacy Policy</a></li>
+                        <li><a href="./terms.html" class="hover:text-emerald-400 transition-colors">Terms of Service</a></li>
+                        <li><a href="./contact.html" class="hover:text-emerald-400 transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-sm">
+                <p>&copy; 2025 Flashcard Generator Tool. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    window.lucide && lucide.createIcons();
+    function toggleDarkMode() {
+        const html = document.documentElement;
+        if (html.classList.contains('dark')) {
+            html.classList.remove('dark');
+            localStorage.theme = 'light';
+        } else {
+            html.classList.add('dark');
+            localStorage.theme = 'dark';
+        }
+    }
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        const icon = document.getElementById('menu-icon');
+        menu.classList.toggle('hidden');
+        if (menu.classList.contains('hidden')) {
+            icon.setAttribute('data-lucide', 'menu');
+        } else {
+            icon.setAttribute('data-lucide', 'x');
+        }
+        window.lucide && lucide.createIcons();
+    }
+    </script>
+<script data-fg-common>
+(function(){
+ function icons(){if(window.lucide){try{lucide.createIcons();}catch(e){}}}
+ var toggle=function(){var r=document.documentElement,d=!r.classList.contains('dark');r.classList.toggle('dark',d);try{localStorage.setItem('theme',d?'dark':'light');}catch(e){}icons();};
+ window.toggleDarkMode=toggle;window.toggleTheme=toggle;
+ document.querySelectorAll('button[onclick*="toggleDarkMode"],button[onclick*="toggleTheme"]').forEach(function(b){b.setAttribute('aria-label','Toggle color theme');});
+ document.querySelectorAll('nav, nav div').forEach(function(nav){var c=nav.className||'';if(c.indexOf('hidden')<0||c.indexOf('md:flex')<0||nav.dataset.fgNav)return;nav.dataset.fgNav='1';var bar=document.createElement('div');bar.className='md:hidden flex gap-5 overflow-x-auto px-4 py-2 text-sm border-t border-gray-200 dark:border-gray-700';bar.setAttribute('aria-label','Mobile navigation');nav.querySelectorAll('a').forEach(function(a){bar.appendChild(a.cloneNode(true));});if(bar.children.length)nav.parentNode.insertBefore(bar,nav.nextSibling);});
+ document.querySelectorAll('footer').forEach(function(f){if(f.querySelector('[data-fg-footer]'))return;var base=location.pathname.indexOf('/blog/')>=0?'../':'./';var want=[['Home',base+'index.html'],['About',base+'about.html'],['Contact',base+'contact.html'],['Privacy',base+'privacy.html'],['Terms',base+'terms.html'],['Blog',base+'blog/index.html']];var miss=want.filter(function(x){return !f.querySelector('a[href="'+x[1]+'"]');});if(!miss.length)return;var p=document.createElement('p');p.setAttribute('data-fg-footer','1');p.className='mt-2 flex flex-wrap justify-center gap-x-4';miss.forEach(function(x,i){var a=document.createElement('a');a.href=x[1];a.textContent=x[0];a.className='hover:text-emerald-500';if(i)p.appendChild(document.createTextNode(' / '));p.appendChild(a);});f.appendChild(p);});
+ icons();
+})();
+</script>
+</body>
+</html>
